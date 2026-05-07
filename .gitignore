@@ -1,0 +1,25 @@
+# === DATASETS ===
+*.csv
+
+# === MODEL FILES ===
+*.pt
+*.bin
+*.pkl
+*.h5
+*.safetensors
+
+# Ignore entire saved models folder
+BERT/saved_model/
+
+# === PYTHON CACHE ===
+__pycache__/
+*.pyc
+
+# === ENV ===
+.env
+
+# === SYSTEM FILES ===
+.DS_Store
+
+# === OPTIONAL (if any) ===
+node_modules/

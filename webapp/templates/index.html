@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sentiment Studio</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div class="hero__badge">BERT + LLaMA</div>
+        <h1>Product Review Sentiment Studio</h1>
+        <p>
+          Analyze multiple product reviews at once. Paste reviews line by line or upload a CSV.
+        </p>
+      </header>
+
+      <main>
+        <section class="panel" aria-label="Input">
+          <div class="panel__header">
+            <h2>Input Reviews</h2>
+            <span class="panel__hint">One review per line</span>
+          </div>
+
+          <div class="input__area">
+            <textarea
+              id="reviews-input"
+              placeholder="Enter product reviews, one per line..."
+              rows="8"
+            ></textarea>
+          </div>
+
+          <div class="controls">
+            <div class="upload">
+              <input id="csv-input" type="file" accept=".csv" />
+              <button class="btn btn--ghost" id="upload-btn" type="button">
+                Upload CSV
+              </button>
+              <span class="upload__name" id="upload-name">No file selected</span>
+            </div>
+
+            <button class="btn btn--primary" id="analyze-btn" type="button" disabled>
+              <span class="btn__label">Analyze</span>
+              <span class="btn__spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="results" id="results" aria-live="polite">
+          <div class="results__header">
+            <h2>Results</h2>
+            <p>Summary and per-review sentiment explanations.</p>
+          </div>
+
+          <div class="summary" id="summary">
+            <div class="summary__item">
+              <span class="summary__label">Total Processing Time</span>
+              <span class="summary__value" id="summary-time">--</span>
+              <span class="summary__meta">BERT processing time</span>
+            </div>
+            <div class="summary__item">
+              <span class="summary__label">Sentiment Distribution</span>
+              <div class="summary__bars">
+                <div class="bar">
+                  <span>Positive</span>
+                  <div class="bar__track">
+                    <div class="bar__fill bar__fill--positive" id="bar-positive"></div>
+                  </div>
+                  <strong id="pct-positive">--%</strong>
+                </div>
+                <div class="bar">
+                  <span>Neutral</span>
+                  <div class="bar__track">
+                    <div class="bar__fill bar__fill--neutral" id="bar-neutral"></div>
+                  </div>
+                  <strong id="pct-neutral">--%</strong>
+                </div>
+                <div class="bar">
+                  <span>Negative</span>
+                  <div class="bar__track">
+                    <div class="bar__fill bar__fill--negative" id="bar-negative"></div>
+                  </div>
+                  <strong id="pct-negative">--%</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cards" id="results-cards"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
