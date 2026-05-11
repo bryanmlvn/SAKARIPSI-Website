@@ -39,7 +39,7 @@ def build_llama_prompt(review: str, bert_result: str) -> str:
         "You are a sentiment explanation assistant. Return ONLY valid JSON. "
         "JSON schema: {\"explanation\": string, \"emphasized_token\": string}. "
         f"user review: {review}, BERT classified this as {bert_result}. "
-        "what is the best explanation, emphasize the word that decide the sentiment"
+        "what is the best explanation, emphasize the word (max 2 words) that decide the sentiment"
     )
 
 

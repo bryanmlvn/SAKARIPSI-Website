@@ -38,12 +38,22 @@
                 Upload CSV
               </button>
               <span class="upload__name" id="upload-name">No file selected</span>
+              <button class="upload__clear" id="clear-upload" type="button" aria-label="Remove uploaded CSV">
+                ×
+              </button>
+              <span class="upload__error" id="upload-error" role="status" aria-live="polite"></span>
             </div>
 
             <button class="btn btn--primary" id="analyze-btn" type="button" disabled>
               <span class="btn__label">Analyze</span>
               <span class="btn__spinner" aria-hidden="true"></span>
             </button>
+            <div class="progress" id="analyze-progress" role="status" aria-live="polite">
+              <div class="progress__track">
+                <div class="progress__bar" id="progress-bar"></div>
+              </div>
+              <span class="progress__label" id="progress-label">Analyzing reviews...</span>
+            </div>
           </div>
         </section>
 
@@ -51,6 +61,9 @@
           <div class="results__header">
             <h2>Results</h2>
             <p>Summary and per-review sentiment explanations.</p>
+            <button class="btn btn--ghost" id="download-csv" type="button" disabled>
+              Download CSV
+            </button>
           </div>
 
           <div class="summary" id="summary">
@@ -88,6 +101,23 @@
           </div>
 
           <div class="cards" id="results-cards"></div>
+          <div class="pagination" id="results-pagination" aria-label="Pagination">
+            <div class="pagination__rows">
+              <span>Rows per page</span>
+              <select id="rows-per-page" aria-label="Rows per page">
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="30">30</option>
+                <option value="40">40</option>
+                <option value="50">50</option>
+              </select>
+            </div>
+            <div class="pagination__controls">
+              <button class="btn btn--ghost" id="page-prev" type="button">Prev</button>
+              <div class="pagination__pages" id="page-numbers"></div>
+              <button class="btn btn--ghost" id="page-next" type="button">Next</button>
+            </div>
+          </div>
         </section>
       </main>
     </div>
